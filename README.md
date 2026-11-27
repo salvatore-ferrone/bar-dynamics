@@ -33,3 +33,18 @@ Create the quick-look overlay and the per-speed figures with:
 python analysis/quicklook.py
 python analysis/pattern_speed_sweep.py
 ```
+
+## Mock streams for MCMC
+
+Generate six noise-free streams in the same rotating Hunter Milky Way potential:
+
+```bash
+python pedagogy/mcmc/create_fake_data.py
+```
+
+The default output is `pedagogy/mcmc/mock_galaxy.h5`; pass a different output
+path as an optional argument. Existing files are not overwritten. The HDF5
+file stores the shared model truth and source snapshots, plus each stream's
+phase space, present-day progenitor, and spray settings. The illustrative
+progenitors are not observed systems; these are not mock observations with
+measurement noise or a survey selection function. HDF5 files are gitignored.

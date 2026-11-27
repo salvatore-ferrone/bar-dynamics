@@ -20,7 +20,8 @@ def spray(potential, progenitor_ic, mass, lookback_INTEGRATION_UNITS, count, see
     radius_sq = x * x + y * y + z * z
     angular_momentum = np.cross(orbit[:, :3], orbit[:, 3:])
     angular_frequency = np.linalg.norm(angular_momentum, axis=1) / radius_sq
-    derivatives = potential.eval(orbit[:, :3], der=True)
+    # derivatives = potential.eval(orbit[:, :3], der=True)
+    derivatives = potential.eval(orbit[:, :3],der=True,t=release_times,)
 
     radial_second_derivative = -( 
         x*x * derivatives[:, 0] + y*y * derivatives[:, 1] + z*z * derivatives[:, 2]

@@ -365,3 +365,5 @@ def axissim_adjusted():
 def full():
     """Return the full non-spiral Hunter+2024 potential."""
     return _pot_full
+
+

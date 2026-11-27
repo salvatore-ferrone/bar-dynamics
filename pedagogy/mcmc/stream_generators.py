@@ -2,7 +2,7 @@ import agama
 import numpy as np
 
 
-def generate_stream(potential, progenitor_ic, mass, lookback_INTEGRATION_UNITS, count, seed):
+def spray(potential, progenitor_ic, mass, lookback_INTEGRATION_UNITS, count, seed):
     if count < 4 or count % 2:
         raise ValueError("particle count must be an even integer of at least 4")
     release_count = count // 2

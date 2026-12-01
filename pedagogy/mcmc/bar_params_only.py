@@ -1,4 +1,10 @@
-"""Fit the bar angle and pattern speed of one mock stream with emcee."""
+"""
+
+Fit the bar angle and pattern speed of one mock stream with emcee.
+
+Use the true values for everything else 
+
+"""
 
 import argparse
 import multiprocessing
@@ -130,12 +136,15 @@ def main():
         stream = source["streams"][args.stream]
         data = stream["data"]["phase_space"][:]
         kinematics = stream["truth"]["progenitor_present"][:]
+        mass = stream['truth'].attrs['mass_msun'][()]
+        lookback = stream['truth'].attrs['lookback_agama_time_units'][()]
 
-    mass = 1e5
-    mean_speed = np.linalg.norm(data[:, 3:].mean(axis=0))
-    if not np.isfinite(mean_speed) or mean_speed == 0:
-        raise ValueError("Cannot estimate lookback from a zero or non-finite mean speed")
-    lookback = 50 * np.sum(data[:, :3].std(axis=0)**2) / mean_speed
+
+    # mass = 1e5
+    # mean_speed = np.linalg.norm(data[:, 3:].mean(axis=0))
+    # if not np.isfinite(mean_speed) or mean_speed == 0:
+    #     raise ValueError("Cannot estimate lookback from a zero or non-finite mean speed")
+    # lookback = 50 * np.sum(data[:, :3].std(axis=0)**2) / mean_speed
     if not np.isfinite(lookback) or lookback <= 0:
         raise ValueError("The estimated lookback must be positive and finite")
 

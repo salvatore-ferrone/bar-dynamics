@@ -48,3 +48,23 @@ file stores the shared model truth and source snapshots, plus each stream's
 phase space, present-day progenitor, and spray settings. The illustrative
 progenitors are not observed systems; these are not mock observations with
 measurement noise or a survey selection function. HDF5 files are gitignored.
+
+Fit the bar angle and pattern speed for the first mock stream:
+
+```bash
+python pedagogy/mcmc/bar_params_only.py
+```
+
+The sampler uses one fewer worker than the CPU count (at least one), with
+enough walkers to keep those workers occupied. It saves the chain and run
+settings to `pedagogy/mcmc/bar_params_only_chain.h5` and refuses to overwrite
+an existing file. For a smaller trial, pass e.g.
+`--workers 2 --steps 10 --output trial.h5`; `--stream`, `--walkers`, and `--particles` are also
+available. The initial prior covers negative angles and pattern speeds, as in
+the mock's rotation convention.
+
+As in the notebook, the progenitor phase-space coordinates are fixed at their
+mock truth, but the mass is fixed at `1e5` solar masses and the lookback time
+uses the notebook's heuristic rather than the mock's true values. These
+approximations and the fixed kernel bandwidth can bias the inferred bar
+parameters. The default 100 steps are a demonstration, not a convergence test.

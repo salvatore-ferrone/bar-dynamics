@@ -109,7 +109,61 @@ def sample_initial_conditions_allowed_within_bar(potential,omega,Ej,norbits=50,s
         k+=1
     return initial_conditions
 
+# --- converting between barframe and inertial frame with the agama convention --- #
 
+def _transform(timestamps, states, rotation, to_bar):
+    times = np.asarray(timestamps, dtype=float)
+    states = np.asarray(states, dtype=float)
+    rotation = np.asarray(rotation, dtype=float)
+
+    if times.ndim != 2 or states.shape != times.shape + (6,):
+        raise ValueError(
+            "Expected timestamps (Norbits, Ntimes) and "
+            "states (Norbits, Ntimes, 6)"
+        )
+    if (
+        rotation.shape != (2, 2)
+        or not np.all(np.isfinite(rotation))
+        or rotation[1, 0] == rotation[0, 0]
+    ):
+        raise ValueError(
+            "rotation must contain two finite [time, angle] rows "
+            "with distinct times"
+        )
+
+    omega = (rotation[1, 1] - rotation[0, 1]) / (
+        rotation[1, 0] - rotation[0, 0]
+    )
+    angle = rotation[0, 1] + omega * (times - rotation[0, 0])
+    c, s = np.cos(angle), np.sin(angle)
+
+    result = np.empty_like(states, dtype=float)
+    x, y, z, vx, vy, vz = np.moveaxis(states, -1, 0)
+
+    if to_bar:
+        result[..., 0] = c * x + s * y
+        result[..., 1] = -s * x + c * y
+        result[..., 3] = c * vx + s * vy + omega * result[..., 1]
+        result[..., 4] = -s * vx + c * vy - omega * result[..., 0]
+    else:
+        result[..., 0] = c * x - s * y
+        result[..., 1] = s * x + c * y
+        vx_aligned = vx - omega * y
+        vy_aligned = vy + omega * x
+        result[..., 3] = c * vx_aligned - s * vy_aligned
+        result[..., 4] = s * vx_aligned + c * vy_aligned
+
+    result[..., 2] = z
+    result[..., 5] = vz
+    return result
+
+
+def inertial_to_bar_frame(timestamps, phasespace, rotation):
+    return _transform(timestamps, phasespace, rotation, to_bar=True)
+
+
+def bar_frame_to_inertial(timestamps, trajectories, rotation):
+    return _transform(timestamps, trajectories, rotation, to_bar=False)
 
 # --- initial conditions throughout the bar interior, bounded by the L1 jacobi energy ---
 

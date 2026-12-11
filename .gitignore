@@ -11,3 +11,5 @@ book/_build/
 *.npy*.h5
 experiments/schwarzschild_sims/**/*.png
 pedagogy/effective_potential_linearized/disc_anim/*.png
+
+pedagogy/trojan/plots/*.png

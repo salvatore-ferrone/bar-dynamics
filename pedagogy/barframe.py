@@ -23,6 +23,15 @@ def force_eff(pot,omega,pos):
         f[:, 1] += omega**2 * pos[:, 1]
     return f
 
+def tidal_tensor(pot, omega, pos):
+    fxx, fyy, fzz, fxy, fyz, fxz = pot.eval(pos, der=True)
+    tensor = np.array([
+        [fxx, fxy, fxz],
+        [fxy, fyy, fyz],
+        [fxz, fyz, fzz],
+    ])
+    return tensor + omega**2 * np.diag([1, 1, 0])
+
 # the quick anonymous functions 
 fx = lambda x, pot, omega: force_eff(pot, omega, np.array([[x, 0., 0.]]))[0, 0]
 fy = lambda y, pot, omega: force_eff(pot, omega, np.array([[0., y, 0.]]))[0, 1]

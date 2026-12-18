@@ -13,3 +13,5 @@ experiments/schwarzschild_sims/**/*.png
 pedagogy/effective_potential_linearized/disc_anim/*.png
 
 pedagogy/trojan/plots/*.png
+pedagogy/trojan/frames/
+pedagogy/trojan/*.mp4
